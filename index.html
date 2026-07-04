@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nebula Tasks - Cosmic Productivity Hub</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Interactive Background Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="app-container">
+      <!-- Sidebar / Analytics Panel -->
+      <aside class="sidebar">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" />
+            <path d="M12 6v6l4 2" />
+            <circle cx="12" cy="12" r="3" fill="url(#brand-grad)" />
+            <defs>
+              <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff2e93" />
+                <stop offset="100%" stop-color="#00f0ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1>Nebula</h1>
+        </div>
+
+        <!-- Progress Visualizer -->
+        <div class="analytics-card">
+          <div class="progress-ring-box">
+            <svg class="progress-ring" width="120" height="120">
+              <circle class="progress-ring-circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+              <circle id="progress-ring-bar" class="progress-ring-circle-bar" stroke="url(#progress-grad)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+              <defs>
+                <linearGradient id="progress-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8a2be2" />
+                  <stop offset="100%" stop-color="#00f0ff" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="progress-ring-text">
+              <span id="progress-percent">0%</span>
+              <small>Completed</small>
+            </div>
+          </div>
+          
+          <div class="quick-stats">
+            <div class="stat-item">
+              <span id="stat-total" class="stat-num">0</span>
+              <span class="stat-label">Total Missions</span>
+            </div>
+            <div class="stat-item">
+              <span id="stat-completed" class="stat-num">0</span>
+              <span class="stat-label">Successful</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Categories (Orbits) -->
+        <div class="sidebar-section">
+          <h3>Orbits (Spaces)</h3>
+          <div class="orbit-filters" id="orbit-filters">
+            <button class="orbit-btn active" data-orbit="all">
+              <span class="orbit-dot all"></span>
+              All Orbits
+            </button>
+            <button class="orbit-btn" data-orbit="personal">
+              <span class="orbit-dot personal"></span>
+              Personal
+            </button>
+            <button class="orbit-btn" data-orbit="work">
+              <span class="orbit-dot work"></span>
+              Work
+            </button>
+            <button class="orbit-btn" data-orbit="fitness">
+              <span class="orbit-dot fitness"></span>
+              Wellness
+            </button>
+            <button class="orbit-btn" data-orbit="ideas">
+              <span class="orbit-dot ideas"></span>
+              Ideas
+            </button>
+          </div>
+        </div>
+
+        <!-- Preferences Section -->
+        <div class="sidebar-footer">
+          <button id="sound-toggle" class="footer-action-btn" title="Toggle audio cues">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="icon-sound-off hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span>Audio Cues</span>
+          </button>
+          <button id="clear-all-btn" class="footer-action-btn warning" title="Delete all completed tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            <span>Purge Done</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+        <!-- Top Bar with Search & Date -->
+        <header class="top-bar">
+          <div class="welcome-box">
+            <h2 id="greeting-text">Good Orbit</h2>
+            <p id="current-date-text">Stardate: 2026.07.04</p>
+          </div>
+          
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Scan missions..." />
+            <button id="search-clear-btn" class="search-clear-btn hide">&times;</button>
+          </div>
+        </header>
+
+        <!-- Task Creator Component -->
+        <section class="task-creator-section">
+          <form id="task-form">
+            <div class="input-row">
+              <input type="text" id="task-title-input" placeholder="Initiate a new mission..." required autocomplete="off" />
+              <button type="submit" class="submit-task-btn" title="Add mission">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="meta-row">
+              <!-- Priority Selector -->
+              <div class="meta-item">
+                <label>Priority</label>
+                <div class="priority-selector">
+                  <input type="radio" name="priority" id="prio-low" value="low" />
+                  <label for="prio-low" class="prio-btn low" title="Low Priority">Low</label>
+
+                  <input type="radio" name="priority" id="prio-med" value="medium" checked />
+                  <label for="prio-med" class="prio-btn medium" title="Medium Priority">Med</label>
+
+                  <input type="radio" name="priority" id="prio-high" value="high" />
+                  <label for="prio-high" class="prio-btn high" title="High Priority">High</label>
+                </div>
+              </div>
+
+              <!-- Orbit Selector -->
+              <div class="meta-item">
+                <label for="task-orbit-select">Orbit</label>
+                <select id="task-orbit-select">
+                  <option value="personal">Personal</option>
+                  <option value="work">Work</option>
+                  <option value="fitness">Wellness</option>
+                  <option value="ideas">Ideas</option>
+                </select>
+              </div>
+
+              <!-- Due Date Selector -->
+              <div class="meta-item">
+                <label for="task-due-date">Due Date</label>
+                <input type="date" id="task-due-date" />
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Tasks Filter & List -->
+        <section class="tasks-display-section">
+          <div class="filters-bar">
+            <div class="status-filters">
+              <button class="filter-btn active" data-status="all">All</button>
+              <button class="filter-btn" data-status="active">Active</button>
+              <button class="filter-btn" data-status="completed">Completed</button>
+            </div>
+            
+            <div class="sorting-controls">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select">
+                <option value="createdAt-desc">Newest First</option>
+                <option value="createdAt-asc">Oldest First</option>
+                <option value="dueDate-asc">Due Date</option>
+                <option value="priority-desc">Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- The List -->
+          <ul id="tasks-list" class="tasks-list">
+            <!-- Dynamically populated -->
+          </ul>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state">
+            <div class="astronaut-wrapper">
+              <!-- Floating Astronaut Icon -->
+              <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 12a4 4 0 0 1 8 0M9 9h.01M15 9h.01" stroke-linecap="round"></path>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h3>No missions in this orbit</h3>
+            <p>Initiate a new task above or adjust your search scanner.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
